@@ -75,7 +75,7 @@ jobs:
         run: |
           cd "$PROJECT_DIR"
           if [ -f export_presets.cfg ]; then
-            sed -i '/^custom_template\//d;/^keystore\//d' export_presets.cfg
+            sed -i '/^custom_template\//d;/^keystore\//d;/^gradle_build\/min_sdk=/d;/^gradle_build\/target_sdk=/d' export_presets.cfg
           fi
           if ! grep -q 'import_etc2_astc=true' project.godot; then
             printf '\n[rendering]\n\ntextures/vram_compression/import_etc2_astc=true\n' >> project.godot
